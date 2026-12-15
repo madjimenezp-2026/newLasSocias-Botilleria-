@@ -1,0 +1,28 @@
+erDiagram
+    PROVEEDOR ||--o{ LICOR : "abastece (1 a N)"
+
+    PROVEEDOR {
+        int id PK "AUTO_INCREMENT"
+        varchar rut UK "12345678-5"
+        varchar nombre "nombre de la empresa"
+        char telefono "9 digitos"
+    }
+    LICOR {
+        int id PK "AUTO_INCREMENT"
+        varchar tipo "Cerveza, Vino, Destilado"
+        varchar codigo UK "CER-0123, VIN-0045, DES-0007"
+        varchar nombre
+        varchar marca
+        int volumen_ml "50 a 5000"
+        decimal grado_alcoholico "0,5 a 70"
+        int costo_base "500 a 500000"
+        varchar estado "Por recibir, En bodega, En exhibicion, Vendido"
+        int proveedor_id FK
+        varchar estilo "solo cerveza: Lager, Ale, Stout, IPA"
+        varchar formato "solo cerveza: Lata, Botella, Barril"
+        varchar cepa "solo vino"
+        int anio_cosecha "solo vino: 1990 a anio actual"
+        varchar crianza "solo vino: Joven, Reserva, Gran Reserva"
+        varchar categoria "solo destilado: Pisco, Whisky, Ron, Vodka, Gin, Tequila"
+        int anios_anejamiento "solo destilado: 0 a 30"
+    }
