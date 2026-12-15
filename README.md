@@ -39,7 +39,7 @@ Al abrir la ventana debe aparecer la tabla con 12 licores (5 cervezas, 3 vinos y
 | Dato | Valor |
 |---|---|
 | Servidor | `localhost` |
-| Puerto | `3310` (el 3306 queda libre por si tienes otro MySQL) |
+| Puerto | `3017` (el 3306 queda libre por si tienes otro MySQL) |
 | Base de datos | `lassocias` |
 | Usuario de la app | `lassocias_app` (solo SELECT, INSERT, UPDATE, DELETE) |
 | Clave | `Socias2026` |
@@ -64,7 +64,7 @@ docker compose logs -f mysql  # ver qué está haciendo MySQL
 | Mensaje / síntoma | Causa y solución |
 |---|---|
 | *"No se pudo leer la base de datos. ¿Está encendido Docker?"* | Docker apagado o MySQL aún arrancando. `docker compose up -d`, espera y reabre la app. |
-| `Communications link failure` | Igual que arriba, o el puerto 3310 está ocupado: cambia `127.0.0.1:3310:3306` en `docker-compose.yml` **y** el puerto en `ConexionBD.java`. |
+| `Communications link failure` | Igual que arriba, o el puerto 3017 está ocupado: cambia `127.0.0.1:3017:3306` en `docker-compose.yml` **y** el puerto en `ConexionBD.java`. |
 | `Access denied for user 'lassocias_app'` | Quedó un volumen antiguo con otra clave. `docker compose down -v` y de nuevo `up -d`. |
 | `Public Key Retrieval is not allowed` | En `ConexionBD.URL` agrega al final `?allowPublicKeyRetrieval=true&useSSL=false`. |
 | Las tildes o la ñ salen como `?` o `Ã³` | Falta `SET NAMES utf8mb4` o el volumen se creó con otra codificación: `down -v` y `up -d`. |
@@ -125,22 +125,3 @@ Formulario (FXML) → LicorFormController.onGuardar() → new Cerveza(...) (el m
 
 Los precios y costos son estimaciones razonables para una botillería en Chile; no son una tarifa oficial.
 
-## 8. Trabajo con Git (reglas del profesor)
-
-- El repositorio en GitHub es **público** y se agrega a la compañera como colaboradora (y al docente, si lo pide).
-- Cada integrante hace sus *commits* en **su propia rama**: `alumno1` (Javiera) y `alumno2` (Madelin). Nadie trabaja en `main`/`master`.
-- Uno de los dos abre el **Pull Request** hacia `main` cuando el trabajo está listo; `main`/`master` no se toca directamente.
-- La cuenta de GitHub se crea con correo personal (no el institucional).
-- Los archivos de `target/`, `.idea/` y `*.iml` no se suben (`.gitignore`).
-
-```bash
-# El repositorio se crea en GitHub (público, con README) para que exista la rama main.
-git clone https://github.com/<usuario>/LasSocias.git
-cd LasSocias
-git checkout -b alumno1          # (la compañera: git checkout -b alumno2)
-# ... copiar/crear los archivos del proyecto ...
-git add .
-git commit -m "Descripcion corta de lo que hice"
-git push -u origin alumno1
-# Luego, en GitHub: Compare & pull request  (base: main  <-  compare: alumno1)
-```
