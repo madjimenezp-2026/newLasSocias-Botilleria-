@@ -18,5 +18,5 @@ services:
       - mysql_data:/var/lib/mysql
       - ./sql:/docker-entrypoint-initdb.d:ro
 
-volumes:
-  mysql_data:
+  volumes:
+    mysql_data:
