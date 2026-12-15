@@ -1,0 +1,162 @@
+.root {
+    -color-burdeos: #722F37;
+    -color-dorado: #C9A227;
+    -color-crema: #F5EFE6;
+    -color-carbon: #2B2B2B;
+
+    -fx-base: -color-carbon;
+    -fx-background: -color-carbon;
+    -fx-control-inner-background: derive(-color-carbon, 12%);
+    -fx-accent: -color-dorado;
+    -fx-focus-color: -color-dorado;
+    -fx-faint-focus-color: transparent;
+    -fx-text-base-color: -color-crema;
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-font-size: 14px;
+    -fx-background-color: -color-carbon;
+}
+
+.label {
+    -fx-text-fill: -color-crema;
+}
+
+.encabezado {
+    -fx-background-color: -color-burdeos;
+    -fx-border-color: -color-dorado;
+    -fx-border-width: 0 0 3 0;
+}
+
+.titulo {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-dorado;
+}
+
+.subtitulo {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-crema;
+}
+
+.resumen {
+    -fx-text-fill: -color-dorado;
+    -fx-font-weight: bold;
+}
+
+.table-view {
+    -fx-background-color: derive(-color-carbon, 12%);
+    -fx-border-color: -color-burdeos;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -color-burdeos;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -color-dorado;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -color-dorado;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -color-carbon;
+}
+
+.button {
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-padding: 7 16 7 16;
+}
+
+.boton-primario {
+    -fx-background-color: -color-dorado;
+    -fx-text-fill: -color-carbon;
+}
+
+.boton-primario:hover {
+    -fx-background-color: derive(-color-dorado, 25%);
+}
+
+.boton-secundario {
+    -fx-background-color: -color-burdeos;
+    -fx-text-fill: -color-crema;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: derive(-color-burdeos, 25%);
+}
+
+.boton-peligro {
+    -fx-background-color: #B3261E;
+    -fx-text-fill: #FFFFFF;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #D4443B;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.titulo-form {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-dorado;
+}
+
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-dorado;
+}
+
+.panel-tipo {
+    -fx-background-color: derive(-color-carbon, 6%);
+    -fx-border-color: -color-burdeos;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.text-field, .combo-box {
+    -fx-background-radius: 5;
+}
+
+.barra-mensaje {
+    -fx-background-color: derive(-color-carbon, -20%);
+    -fx-border-color: -color-burdeos;
+    -fx-border-width: 1 0 0 0;
+}
+
+.mensaje-ok {
+    -fx-text-fill: #8FD18F;
+}
+
+.mensaje-error {
+    -fx-text-fill: #FF8A80;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane {
+    -fx-background-color: -color-carbon;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -color-burdeos;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: -color-dorado;
+    -fx-font-weight: bold;
+}
